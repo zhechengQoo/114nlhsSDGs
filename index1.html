@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>永續人權月｜校園永續大使互動平台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #0d5c63;
+      --primary-light: #3caea3;
+      --accent: #1d4ed8;   /* 深藍，主按鈕顏色 */
+      --bg: #f5f7fb;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: radial-gradient(circle at top left, var(--primary-light), var(--primary));
+      color: white;
+      padding: 20px 16px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-box img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .logo-text {
+      text-align: left;
+    }
+    .logo-text small {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+    .logo-text div {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+    .header-main {
+      text-align: left;
+      max-width: 620px;
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.8rem;
+    }
+    header p {
+      margin: 4px 0;
+    }
+    .chips {
+      margin-top: 4px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 4px 0 0;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(4px);
+    }
+    .small {
+      font-size: 0.85rem;
+    }
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* 按鈕（已改成深藍） */
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      background: var(--accent);  /* 深藍 */
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn.secondary {
+      background: #0b3b8c;       /* 更深藍 */
+      color: #ffffff;
+      border: 1px solid #0b3b8c;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .section {
+      background: white;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+    .section h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section h2 span.emoji {
+      font-size: 1.3rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+    .activity-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .activity-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    .activity-card::before {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 70px;
+      height: 70px;
+      background: rgba(246, 174, 45, 0.12);
+      border-radius: 50%;
+    }
+    .activity-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      position: relative;
+      z-index: 1;
+    }
+    .activity-card .small {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .quiz-question:last-child {
+      border-bottom: none;
+    }
+    .quiz-question p {
+      margin: 0 0 6px;
+      font-weight: 600;
+    }
+    .quiz-options label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .quiz-result {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-result.success {
+      background: #e6f4ea;
+      color: #1b5e20;
+    }
+    .quiz-result.error {
+      background: #ffebee;
+      color: #b71c1c;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: #e0f7fa;
+      color: #006064;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      text-align: left;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #e2e8f0;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      height: 140px;
+      object-fit: cover;
+    }
+    .gallery-caption {
+      font-size: 0.8rem;
+      padding: 4px 8px 6px;
+      background: #f8fafc;
+    }
+
+    .ig-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ig-textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      min-height: 70px;
+      resize: none;
+    }
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        text-align: left;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-main {
+        text-align: left;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .section {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-box">
+        <!-- TODO: 把 src 換成內高校徽路徑，例如 images/neili-logo.png -->
+        <img src="images/school-logo.png" alt="學校校徽" />
+        <div class="logo-text">
+          <small>Nei-Li Senior High School</small>
+          <div>校園永續 × 人權素養</div>
+        </div>
+      </div>
+      <div class="header-main">
+        <h1>永續人權月｜校園永續大使互動平台</h1>
+        <p>從校園出發，成為改變世界的永續公民 🌏</p>
+        <p class="small">12/5 參與式校園設計｜12/10 寫信馬拉松｜12/17 氣候臨界影展</p>
+        <div class="chips">
+          <span class="chip">SDGs</span>
+          <span class="chip">全球公民素養</span>
+          <span class="chip">學生實踐與行動</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="scrollToSection('quiz')">開始互動測驗 👉</button>
+          <button class="btn secondary" onclick="scrollToSection('rubric')">查看永續大使評分方式</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 活動總覽 -->
+    <section class="section">
+      <h2><span class="emoji">📅</span> 永續人權月活動總覽</h2>
+      <p>本月以「<strong>永續參與</strong>」為主軸，邀請你從校園日常出發，思考人權、氣候、通學路安全與公民行動。</p>
+      <div class="activity-list">
+        <div class="activity-card">
+          <h3>12/5 參與式永續校園設計講座</h3>
+          <p class="small">一起找出校園中的永續問題，從教室、走廊、垃圾桶與用電習慣開始改變。</p>
+          <span class="tag">SDG 11 永續城鄉</span>
+          <span class="tag">SDG 4 教育品質</span>
+          <br />
+          <a class="btn secondary"
+             href="https://forms.gle/R5e78ZvT3EjNkwtn9"
+             target="_blank" rel="noopener noreferrer">
+            報名 12/5 講座
+          </a>
+        </div>
+        <div class="activity-card">
+          <h3>12/10 寫信馬拉松｜改善通學路</h3>
+          <p class="small">把每天經過的危險路口，變成你親手推動的公共議題。</p>
+          <span class="tag">SDG 3 健康福祉</span>
+          <span class="tag">SDG 16 和平正義</span>
+          <br />
+          <a class="btn secondary"
+             href="https://forms.gle/j66cKQeJExGkCBzY9"
+             target="_blank" rel="noopener noreferrer">
+            報名 12/10 寫信馬拉松
+          </a>
+        </div>
+        <div class="activity-card">
+          <h3>12/17 氣候臨界影展</h3>
+          <p class="small">從一部片，想像一個不一樣的未來，為地球多做一件小事。</p>
+          <span class="tag">SDG 13 氣候行動</span>
+          <br />
+          <a class="btn secondary"
+             href="https://forms.gle/6W1qw4wf5ca2kYLu5"
+             target="_blank" rel="noopener noreferrer">
+            報名 12/17 氣候臨界影展
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動小測驗 -->
+    <section id="quiz" class="section">
+      <h2><span class="emoji">🧠</span> Step 1｜永續公民小測驗</h2>
+      <p>先來看看，你對 SDGs 與校園永續議題有多熟？作答完會直接看到分數與徽章，也會作為「永續大使」遴選的參考之一。</p>
+
+      <div class="section" style="background:#f8fafc; padding:10px 12px; margin-bottom:12px;">
+        <label>班級與座號（例如：101-12）</label>
+        <input type="text" id="studentId" placeholder="請輸入班級-座號" />
+        <label>姓名</label>
+        <input type="text" id="studentName" placeholder="請輸入姓名" />
+        <p class="note">此資訊僅供校內統計與「永續大使」遴選使用，不對外公布。</p>
+      </div>
+
+      <div id="quizQuestions">
+        <div class="quiz-question">
+          <p>1. 下列哪一個最符合「永續發展」的精神？</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="A" /> A. 盡量使用資源，經濟成長最快最重要</label>
+            <label><input type="radio" name="q1" value="B" /> B. 保護環境，比人類生活方便更重要</label>
+            <label><input type="radio" name="q1" value="C" /> C. 在兼顧環境、社會與經濟下，滿足現在與未來世代需求</label>
+            <label><input type="radio" name="q1" value="D" /> D. 只要是綠色產品就是永續</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. 每天通學路上的「行人安全」最直接連結哪個 SDG？</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="A" /> A. SDG 2 消除飢餓</label>
+            <label><input type="radio" name="q2" value="B" /> B. SDG 3 健康與福祉</label>
+            <label><input type="radio" name="q2" value="C" /> C. SDG 7 可負擔的潔淨能源</label>
+            <label><input type="radio" name="q2" value="D" /> D. SDG 14 保育海洋生態</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. 如果你發現校園某個角落總是垃圾很多，以下哪一個是最接近「永續公民行動」的作法？</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="A" /> A. 把垃圾拍照 PO 罵人，然後就算了</label>
+            <label><input type="radio" name="q3" value="B" /> B. 自己默默撿，但不跟任何人說</label>
+            <label><input type="radio" name="q3" value="C" /> C. 找出成因，提出改善建議，並與導師或學生自治組織討論</label>
+            <label><input type="radio" name="q3" value="D" /> D. 下次路過繞路，不看那個角落</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>4. 下列哪一項最符合作為「永續大使」的角色？</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q4" value="A" /> A. 只要考試考很好，就能當永續大使</label>
+            <label><input type="radio" name="q4" value="B" /> B. 願意觀察、提出問題，並實際行動改善校園</label>
+            <label><input type="radio" name="q4" value="C" /> C. 很會罵政府與學校，但不想參與討論</label>
+            <label><input type="radio" name="q4" value="D" /> D. 只關心自己班級，不在乎其他人</label>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="submitQuiz()">送出測驗並看結果</button>
+      <div id="quizResult" class="quiz-result"></div>
+      <div id="quizBadge" class="badge" style="display:none;"></div>
+    </section>
+
+    <!-- Step 2：行動大使回饋表單 -->
+    <section class="section">
+      <h2><span class="emoji">✍️</span> Step 2｜提出你的永續提案與行動</h2>
+      <p>
+        以下內容會作為「永續／行動大使」的重要評選依據之一。<br />
+        請點選下方按鈕前往「行動大使回饋與提案表單」，完整填寫你的想法與行動紀錄。
+      </p>
+
+      <a class="btn"
+         href="https://forms.gle/cgQ9Q2qzrq4H5jnz8"
+         target="_blank" rel="noopener noreferrer">
+        前往填寫行動大使回饋與提案表單
+      </a>
+
+      <p class="note" style="margin-top:8px;">
+        填寫時請確認：<br />
+        ‧ 使用真實姓名與班級座號，避免影響後續評選。<br />
+        ‧ 提案內容越具體、越貼近校園真實情況，越能看出你的永續行動力。<br />
+        ‧ 這份表單的資料將由老師整理後，以正向且保護隱私的方式回饋與應用。
+      </p>
+    </section>
+
+    <!-- 永續大使評分規準＋等級回饋 -->
+    <section id="rubric" class="section">
+      <h2><span class="emoji">🎓</span> 永續大使遴選說明與評分規準</h2>
+      <p>「永續大使」不是在比人氣，而是在比誰願意用心觀察、提出想法並實際行動。老師會依下列面向進行整體評量：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>評分面向</th>
+            <th>比重（建議）</th>
+            <th>評分重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>參與指標</strong></td>
+            <td>約 30%</td>
+            <td>
+              ‧ 是否完成永續小測驗<br />
+              ‧ 是否出席永續人權月相關活動（講座、寫信馬拉松、影展）<br />
+              ‧ 小組討論與活動中的參與度與投入程度
+            </td>
+          </tr>
+          <tr>
+            <td><strong>行動指標</strong></td>
+            <td>約 40%</td>
+            <td>
+              ‧ 校園永續提案是否具體、可行、貼近真實需求<br />
+              ‧ 寫信內容與通學路改善訴求是否清楚、有理據<br />
+              ‧ 是否有實際行動紀錄（照片、分享、追蹤進度等）
+            </td>
+          </tr>
+          <tr>
+            <td><strong>公民展現</strong></td>
+            <td>約 30%</td>
+            <td>
+              ‧ 是否展現同理心與公共責任感<br />
+              ‧ 是否願意與他人合作、傾聽不同意見<br />
+              ‧ 能否理性表達、用尊重的方式倡議議題
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:12px; font-size:1.05rem;">分數等級與正向回饋說明</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>等級（建議區間）</th>
+            <th>說明</th>
+            <th>回饋重點（示意）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A 級（85 分以上）</strong></td>
+            <td>展現高度永續公民素養與行動力，具備帶領同儕的能力。</td>
+            <td>
+              你非常敏銳地觀察到校園中的永續議題，提案具體且可行，也有實際行動紀錄。<br />
+              老師會特別邀請你成為永續大使核心成員，協助帶動班級與年級的行動。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>B 級（70–84 分）</strong></td>
+            <td>穩定參與永續相關活動，提案與行動具備一定深度。</td>
+            <td>
+              你已經具備很好的觀察與反思能力，若能再多累積一些行動紀錄或帶動同儕的經驗，
+              你的影響力會更明顯。老師會持續關注並鼓勵你在永續議題上扮演關鍵角色。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>C 級（55–69 分）</strong></td>
+            <td>展現對永續議題的基本關心，正處於把想法變成行動的過程中。</td>
+            <td>
+              很謝謝你願意踏出第一步，分享你的觀察與想法。建議可以從「一個小改變」開始，
+              讓行動更具體、持續，例如固定實踐一項環保習慣，或與同學一起完成一個小專案。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>D 級（55 分以下）</strong></td>
+            <td>仍在摸索永續議題與公民行動的起步階段。</td>
+            <td>
+              每個人關注永續的時間點都不同，你願意參與與填寫表單本身就是重要的一步。
+              未來可以多參加相關活動、聽聽同學的提案，慢慢找到自己最有感、最想投入的議題。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">
+        實際評分與回饋會由學務處、公民科教師與人權／永續教師社群共同討論後決定，
+        並以支持學生成長為核心，不以單次分數作為唯一判準。
+      </p>
+    </section>
+
+    <!-- 活動照片／精彩回顧（預留） -->
+    <section class="section">
+      <h2><span class="emoji">📸</span> 活動照片與精彩回顧（預留區）</h2>
+      <p>活動結束後，可以在這裡放上講座、寫信馬拉松、影展與學生行動的照片，成為校園永續的共同記憶。</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/sdgs-talk.jpg" alt="永續校園設計講座照片示意" />
+          <div class="gallery-caption">參與式永續校園設計講座</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/write-letters.jpg" alt="寫信馬拉松活動照片示意" />
+          <div class="gallery-caption">寫信馬拉松：改善通學路</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/climate-film.jpg" alt="氣候影展活動照片示意" />
+          <div class="gallery-caption">氣候臨界影展與學生討論</div>
+        </div>
+      </div>
+      <p class="note">若暫時沒有照片，可以先放示意圖或海報，之後再更新為實際照片。</p>
+      <!-- TODO：有內高永續人權月相簿後，把連結換掉 -->
+      <a class="btn secondary"
+         href="https://photos.google.com/你的內高永續人權月相簿連結"
+         target="_blank" rel="noopener noreferrer">
+        看更多永續人權月照片 📸
+      </a>
+    </section>
+
+    <!-- IG 分享區 -->
+    <section class="section">
+      <h2><span class="emoji">📲</span> 分享到 IG ｜ 永續行動從限動開始</h2>
+      <div class="ig-box">
+        <p>想要在 IG 限時動態分享你的永續行動嗎？你可以複製下方文字，加上自己的照片或影片，一起標記學校帳號。</p>
+        <textarea id="igText" class="ig-textarea" readonly>
+【校園永續大使｜永續人權月】
+今天在學校參加了 #永續人權月 活動 🌏
+我關心的議題是：＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
+從校園開始改變，一起為 SDGs 盡一份力。
+#永續大使 #校園永續 #全球公民 #NeiLiForSDGs
+        </textarea>
+        <div>
+          <button class="btn" onclick="copyIGText()">複製文字到剪貼簿</button>
+          <a class="btn secondary" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+            前往 IG 發佈限動
+          </a>
+        </div>
+        <p class="note">※ 建議在班級或活動說明中提供學校官方 IG 帳號與指定標籤，例如：@neili_senior_high_school、#內高永續人權月</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    校園永續大使互動平台 ｜ 永續人權月活動頁面 ｜ 由師生共同推動
+  </footer>
+
+  <script>
+    const answerKey = {
+      q1: "C",
+      q2: "B",
+      q3: "C",
+      q4: "B",
+    };
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function submitQuiz() {
+      const resultBox = document.getElementById("quizResult");
+      const badgeBox = document.getElementById("quizBadge");
+      const studentId = document.getElementById("studentId").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+
+      let score = 0;
+      let total = Object.keys(answerKey).length;
+      let unanswered = [];
+
+      for (let key in answerKey) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        if (!selected) {
+          unanswered.push(key);
+          continue;
+        }
+        if (selected.value === answerKey[key]) {
+          score++;
+        }
+      }
+
+      if (unanswered.length > 0) {
+        resultBox.style.display = "block";
+        resultBox.className = "quiz-result error";
+        resultBox.textContent = "還有題目尚未作答，請檢查後再送出。";
+        badgeBox.style.display = "none";
+        return;
+      }
+
+      const percent = Math.round((score / total) * 100);
+      let message = `你的得分：${score} / ${total}（${percent}%）`;
+
+      let badge = "";
+      if (percent === 100) {
+        badge = "🌏 永續公民高手徽章：你非常熟悉永續與公民行動！";
+      } else if (percent >= 75) {
+        badge = "🌳 永續行動達人徽章：再多參與幾個活動，你就是校園永續種子。";
+      } else {
+        badge = "🌱 永續新芽徽章：恭喜你踏出第一步，歡迎多參加本月活動！";
+      }
+
+      resultBox.style.display = "block";
+      resultBox.className = "quiz-result success";
+      resultBox.textContent = message;
+
+      badgeBox.style.display = "inline-block";
+      badgeBox.textContent = badge;
+
+      const payload = {
+        studentId,
+        studentName,
+        score,
+        percent,
+        timestamp: new Date().toISOString(),
+      };
+      console.log("Quiz payload（如需串接後端可使用）：", payload);
+    }
+
+    function copyIGText() {
+      const textarea = document.getElementById("igText");
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        alert("已複製文字，打開 IG 貼上就可以發限動囉！");
+      } catch (e) {
+        alert("若無法自動複製，請手動全選文字後複製。");
+      }
+    }
+  </script>
+</body>
+</html>
